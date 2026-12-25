@@ -23,6 +23,7 @@ import FaultPanel from './components/FaultPanel';
 import MqttInspector from './components/MqttInspector';
 import AutomationPanel from './components/AutomationPanel';
 import LoginModal from './components/LoginModal';
+import NetworkObserver from './components/NetworkObserver';
 
 const ROOM_ICONS = {
   all: LayoutGrid,
@@ -199,7 +200,10 @@ function DashboardShell() {
             </div>
           )}
 
-          {/* 3. TỰ ĐỘNG HÓA */}
+          {/* 3. GÓC NHÌN THỨ 3 — MẠNG MQTT */}
+          {activeNav === 'observer' && <NetworkObserver />}
+
+          {/* 4. TỰ ĐỘNG HÓA */}
           {activeNav === 'automation' && <AutomationPanel />}
 
           {/* 4. KỸ THUẬT & SỰ CỐ */}
