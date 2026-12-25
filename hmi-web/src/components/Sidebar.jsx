@@ -12,12 +12,14 @@ import {
   Radio,
   Sparkles,
   Network,
+  Eye,
 } from 'lucide-react';
 import { useSmartHouse } from '../context/SmartHouseContext';
 
 const NAV_ITEMS = [
   { id: 'home', label: 'Trang chủ', icon: Home },
   { id: 'room', label: 'Sơ đồ phòng', icon: LayoutGrid },
+  { id: 'monitor', label: 'Giám sát 2 nhà', icon: Eye },
   { id: 'observer', label: 'Góc nhìn MQTT', icon: Network },
   { id: 'automation', label: 'Tự động hóa', icon: Bot },
   { id: 'fault', label: 'Kỹ thuật & Sự cố', icon: Wrench },

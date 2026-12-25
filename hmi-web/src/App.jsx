@@ -24,6 +24,7 @@ import MqttInspector from './components/MqttInspector';
 import AutomationPanel from './components/AutomationPanel';
 import LoginModal from './components/LoginModal';
 import NetworkObserver from './components/NetworkObserver';
+import DualHouseMonitor from './components/DualHouseMonitor';
 
 const ROOM_ICONS = {
   all: LayoutGrid,
@@ -200,7 +201,10 @@ function DashboardShell() {
             </div>
           )}
 
-          {/* 3. GÓC NHÌN THỨ 3 — MẠNG MQTT */}
+          {/* 3. GIÁM SÁT 2 NHÀ (CHỈ XEM, KHÔNG ĐIỀU KHIỂN) */}
+          {activeNav === 'monitor' && <DualHouseMonitor />}
+
+          {/* 4. GÓC NHÌN THỨ 3 — MẠNG MQTT */}
           {activeNav === 'observer' && <NetworkObserver />}
 
           {/* 4. TỰ ĐỘNG HÓA */}
