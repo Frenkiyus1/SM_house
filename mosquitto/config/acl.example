@@ -1,0 +1,49 @@
+# ==============================================================================
+# Example Mosquitto Access Control List (ACL) — Multi-House (2 Houses + Engineer)
+# ==============================================================================
+# Enable in mosquitto.conf with:
+#   allow_anonymous false
+#   password_file /mosquitto/config/passwd
+#   acl_file /mosquitto/config/acl
+
+# 1. Nhà 1 Homeowners (3 users: nha1_bo, nha1_me, nha1_con) — strictly scoped to house1
+user nha1_bo
+topic read smarthouse/house1/+/+/state
+topic read smarthouse/house1/+/+/status
+topic read smarthouse/house1/+/sensors/+
+topic write smarthouse/house1/+/+/cmd
+
+user nha1_me
+topic read smarthouse/house1/+/+/state
+topic read smarthouse/house1/+/+/status
+topic read smarthouse/house1/+/sensors/+
+topic write smarthouse/house1/+/+/cmd
+
+user nha1_con
+topic read smarthouse/house1/+/+/state
+topic read smarthouse/house1/+/+/status
+topic read smarthouse/house1/+/sensors/+
+topic write smarthouse/house1/+/+/cmd
+
+# 2. Nhà 2 Homeowners (3 users: nha2_bo, nha2_me, nha2_con) — strictly scoped to house2
+user nha2_bo
+topic read smarthouse/house2/+/+/state
+topic read smarthouse/house2/+/+/status
+topic read smarthouse/house2/+/sensors/+
+topic write smarthouse/house2/+/+/cmd
+
+user nha2_me
+topic read smarthouse/house2/+/+/state
+topic read smarthouse/house2/+/+/status
+topic read smarthouse/house2/+/sensors/+
+topic write smarthouse/house2/+/+/cmd
+
+user nha2_con
+topic read smarthouse/house2/+/+/state
+topic read smarthouse/house2/+/+/status
+topic read smarthouse/house2/+/sensors/+
+topic write smarthouse/house2/+/+/cmd
+
+# 3. Maintenance Engineer (kysu) — full read/write & QoS/system diagnostics across both houses
+user kysu
+topic readwrite smarthouse/#

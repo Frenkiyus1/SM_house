@@ -1,0 +1,51 @@
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: smarthouse-mosquitto
+    restart: unless-stopped
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    volumes:
+      - ./mosquitto/config/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mosquitto_data:/mosquitto/data
+    healthcheck:
+      test: ["CMD", "mosquitto_sub", "-t", "$$SYS/#", "-C", "1", "-i", "healthcheck", "-W", "3"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  simulator:
+    build:
+      context: .
+      dockerfile: simulator/Dockerfile
+    container_name: smarthouse-simulator
+    restart: unless-stopped
+    depends_on:
+      - mosquitto
+    environment:
+      - MQTT_BROKER_URL=mqtt://mosquitto:1883
+      - SIMULATOR_API_PORT=3001
+      - MQTT_KEEPALIVE=5
+      - SENSOR_INTERVAL_MS=2000
+    ports:
+      - "3001:3001"
+
+  hmi:
+    build:
+      context: .
+      dockerfile: hmi/Dockerfile
+    container_name: smarthouse-hmi
+    restart: unless-stopped
+    depends_on:
+      - mosquitto
+      - simulator
+    environment:
+      - HMI_PORT=3000
+      - SIMULATOR_API_URL=http://simulator:3001
+      - HMI_MQTT_WS_PORT=9001
+    ports:
+      - "3000:3000"
+
+volumes:
+  mosquitto_data:
