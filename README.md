@@ -121,5 +121,3 @@ Script sẽ tự động kiểm tra toàn bộ: WebSockets, `cmd → state` ACK,
 - Xem kịch bản demo từng bước (0:00 – 3:00) phủ đủ 5 tình huống lỗi: **[docs/DEMO_SCRIPT_3MIN.md](docs/DEMO_SCRIPT_3MIN.md)**
 - Xem ghi chú ngắn gọn cho slide bảo vệ (giới hạn độ trễ/jitter MQTT/TCP, lý do chọn QoS, hạn chế tầng vật lý & bảo mật): **[docs/SLIDE_NOTES.md](docs/SLIDE_NOTES.md)**
 - Xem hướng dẫn bật TLS & ACL cho Mosquitto: **[mosquitto/TLS_ACL_GUIDE.md](mosquitto/TLS_ACL_GUIDE.md)**
-#   S M _ h o u s e  
- 
